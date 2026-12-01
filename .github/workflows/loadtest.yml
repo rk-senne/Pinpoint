@@ -52,7 +52,7 @@ jobs:
       - name: Install k6 (official release tarball, sha256 verified)
         run: |
           set -euo pipefail
-          curl -fsSL -o k6.tgz "https://github.com/grafana/k6/releases/download/${K6_VERSION}/k6-${K6_VERSION}-linux-amd64.tar.gz"
+          curl -fsSL --retry 5 --retry-all-errors --retry-delay 3 -o k6.tgz "https://github.com/grafana/k6/releases/download/${K6_VERSION}/k6-${K6_VERSION}-linux-amd64.tar.gz"
           echo "${K6_SHA256}  k6.tgz" | sha256sum -c -
           tar -xzf k6.tgz --strip-components=1 "k6-${K6_VERSION}-linux-amd64/k6"
           sudo install -m 0755 k6 /usr/local/bin/k6

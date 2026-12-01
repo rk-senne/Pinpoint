@@ -16,7 +16,7 @@
     "migrate:rollback": "knex migrate:rollback --knexfile knexfile.ts"
   },
   "dependencies": {
-    "@aws-sdk/client-s3": "3.1178.0",
+    "@aws-sdk/client-s3": "3.1179.0",
     "@pinpoint/shared": "*",
     "@socket.io/redis-adapter": "8.3.0",
     "bcrypt": "6.0.0",

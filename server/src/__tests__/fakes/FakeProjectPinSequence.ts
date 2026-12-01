@@ -11,7 +11,6 @@ import type { ProjectPinSequence } from '../../domain/annotation/ports/ProjectPi
 export class FakeProjectPinSequence implements ProjectPinSequence {
   private readonly counters = new Map<string, number>();
 
-  // eslint-disable-next-line no-unused-vars
   async next(projectId: string, _tx: unknown): Promise<number> {
     const current = this.counters.get(projectId) ?? 0;
     const next = current + 1;

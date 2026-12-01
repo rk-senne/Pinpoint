@@ -20,7 +20,7 @@
 //      `stop()` methods own process lifecycle (listen, worker tick,
 //      graceful shutdown).
 //
-// The lint config (`server/.eslintrc.cjs`) forbids domain code from
+// The lint config (`eslint.config.mjs`) forbids domain code from
 // importing adapters, but this file lives under `composition/` and is
 // covered by the layering exception. No other file should mirror its
 // import surface.

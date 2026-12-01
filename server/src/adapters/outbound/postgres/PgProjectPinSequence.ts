@@ -20,7 +20,6 @@ interface PinCounterRow {
 }
 
 export class PgProjectPinSequence implements ProjectPinSequence {
-  // eslint-disable-next-line no-unused-vars
   constructor(_db: Knex) {
     // The base `db` is accepted for symmetry with the other adapters even
     // though `next` only ever uses the transaction handle the caller passes

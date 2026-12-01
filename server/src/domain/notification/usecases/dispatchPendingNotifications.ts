@@ -300,7 +300,6 @@ export function escapeHtml(value: string): string {
 
 /** Collapse CR/LF (and other control chars) so a value can never inject mail headers. */
 export function oneLine(value: string): string {
-  // eslint-disable-next-line no-control-regex
   return value.replace(/[\u0000-\u001f\u007f\u2028\u2029]+/g, ' ').trim();
 }
 

@@ -76,7 +76,7 @@ jobs:
           fetch-depth: 0 # full history
       - name: gitleaks (full git history)
         run: |
-          curl -fsSL -o gl.tgz "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -fsSL --retry 5 --retry-all-errors --retry-delay 3 -o gl.tgz "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
           echo "${GITLEAKS_SHA256}  gl.tgz" | sha256sum -c -
           tar -xzf gl.tgz gitleaks
           ./gitleaks git --redact --no-banner --config .gitleaks.toml --exit-code 1 .
@@ -92,7 +92,7 @@ jobs:
         run: npm audit --audit-level=moderate
       - name: OSV-Scanner
         run: |
-          curl -fsSL -o osv-scanner "https://github.com/google/osv-scanner/releases/download/v${OSV_VERSION}/osv-scanner_linux_amd64"
+          curl -fsSL --retry 5 --retry-all-errors --retry-delay 3 -o osv-scanner "https://github.com/google/osv-scanner/releases/download/v${OSV_VERSION}/osv-scanner_linux_amd64"
           echo "${OSV_SHA256}  osv-scanner" | sha256sum -c -
           chmod +x osv-scanner
           ./osv-scanner scan source --lockfile=package-lock.json
@@ -105,10 +105,10 @@ jobs:
         run: |
           base="https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}"
           asset="trivy_${TRIVY_VERSION}_Linux-64bit.tar.gz"
-          curl -fsSLO "$base/$asset"
-          curl -fsSLO "$base/$asset.sigstore.json"
+          curl -fsSLO --retry 5 --retry-all-errors --retry-delay 3 "$base/$asset"
+          curl -fsSLO --retry 5 --retry-all-errors --retry-delay 3 "$base/$asset.sigstore.json"
           echo "${TRIVY_SHA256}  $asset" | sha256sum -c -
-          curl -fsSL -o cosign https://github.com/sigstore/cosign/releases/download/v3.0.2/cosign-linux-amd64
+          curl -fsSL --retry 5 --retry-all-errors --retry-delay 3 -o cosign https://github.com/sigstore/cosign/releases/download/v3.0.2/cosign-linux-amd64
           echo "${COSIGN_SHA256}  cosign" | sha256sum -c -
           chmod +x cosign
           ./cosign verify-blob "$asset" --bundle "$asset.sigstore.json" \

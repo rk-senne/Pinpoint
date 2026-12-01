@@ -26,7 +26,7 @@
     "loadtest:clean": "node loadtest/seed.mts --clean",
     "typecheck": "tsc --build tsconfig.json",
     "lint": "npm run lint --workspaces --if-present && npm run lint:clients",
-    "lint:clients": "eslint --max-warnings 0 --ext .ts dashboard/src extension/src extension/options extension/popup widget/src mcp-server/src shared/src",
+    "lint:clients": "eslint --max-warnings 0 dashboard/src extension/src extension/options extension/popup widget/src mcp-server/src shared/src",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "migrate": "npx knex migrate:latest --knexfile server/knexfile.ts",
@@ -45,8 +45,14 @@
     "docs:crash-course": "node scripts/build-crash-course.mts"
   },
   "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@typescript-eslint/parser": "8.74.0",
     "@vitest/coverage-v8": "5.1.2",
+    "eslint": "10.16.0",
+    "eslint-import-resolver-typescript": "4.4.5",
+    "eslint-plugin-import-x": "4.18.1",
     "fast-check": "4.11.0",
+    "globals": "17.14.0",
     "jsdom": "31.0.1",
     "marked": "18.3.0",
     "typescript": "5.9.3",

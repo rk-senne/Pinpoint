@@ -174,7 +174,6 @@ function normalizeError(err: unknown): { name: string; message: string; stack?: 
  * Element-like host.
  */
 function handleBoundaryError(self: unknown, methodName: PropertyKey, err: unknown): void {
-  // eslint-disable-next-line no-console
   console.error('[pinpoint] withBoundary caught error', {
     method: String(methodName),
     error: normalizeError(err),

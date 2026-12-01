@@ -11,7 +11,7 @@
     "build": "tsc --build",
     "start": "node dist/index.js",
     "test": "vitest --run",
-    "lint": "eslint --ext .ts,.tsx src",
+    "lint": "eslint --max-warnings 0 src",
     "migrate": "knex migrate:latest --knexfile knexfile.ts",
     "migrate:rollback": "knex migrate:rollback --knexfile knexfile.ts"
   },
@@ -51,10 +51,6 @@
     "@types/pdfkit": "0.17.7",
     "@types/pg": "8.23.1",
     "@types/supertest": "7.2.1",
-    "@typescript-eslint/parser": "8.74.0",
-    "eslint": "8.57.1",
-    "eslint-import-resolver-typescript": "4.4.5",
-    "eslint-plugin-import": "2.32.0",
     "socket.io-client": "4.8.4",
     "supertest": "7.3.2",
     "ts-node": "10.9.2"

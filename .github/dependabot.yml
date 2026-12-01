@@ -10,10 +10,6 @@ updates:
         versions: ['1.65.x']
       - dependency-name: 'playwright-core'
         versions: ['1.65.x']
-      # ESLint 10 drops .eslintrc and eslint-plugin-import has no ESLint 10
-      # support yet; needs a flat-config migration (tracked separately).
-      - dependency-name: 'eslint'
-        update-types: ['version-update:semver-major']
       # TypeScript 7 (native compiler) is outside typescript-eslint's supported
       # range (<6.1); revisit when typescript-eslint supports it.
       - dependency-name: 'typescript'

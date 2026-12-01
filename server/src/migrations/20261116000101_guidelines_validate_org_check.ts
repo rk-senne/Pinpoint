@@ -31,7 +31,6 @@ export async function up(knex: Knex): Promise<void> {
     );
     await knex.raw('DELETE FROM guidelines WHERE org_id IS NULL AND is_default = false');
   }
-  // eslint-disable-next-line no-console
   console.log(`[migration] guidelines: removed ${count} unattributable legacy custom row(s) before validating constraint`);
 
   await knex.raw('ALTER TABLE guidelines VALIDATE CONSTRAINT guidelines_custom_requires_org');

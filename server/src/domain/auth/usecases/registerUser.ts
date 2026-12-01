@@ -22,7 +22,7 @@
 //      code never imports nodemailer.
 //
 // `node:crypto` is a Node built-in (not a restricted infra package per
-// `.eslintrc.cjs`'s `no-restricted-imports` allow-list); using it here
+// `eslint.config.mjs` `no-restricted-imports` allow-list); using it here
 // for random-bytes + sha256 keeps the use case dependency-free.
 
 import { randomBytes, randomUUID, createHash } from 'node:crypto';

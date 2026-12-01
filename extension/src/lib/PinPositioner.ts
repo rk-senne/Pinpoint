@@ -223,7 +223,6 @@ export function computePinPosition(
 
 const defaultLogger: PinPositionerLogger = (level, payload) => {
   if (level === 'warn') {
-    // eslint-disable-next-line no-console
     console.warn('[pinpoint]', payload);
   }
 };

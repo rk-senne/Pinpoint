@@ -115,7 +115,7 @@ export function mountSendToMenu(container: HTMLElement, options: SendToMenuOptio
     loading.style.cssText = 'padding:6px 10px;color:#6b7280;';
     menu.appendChild(loading);
 
-    let integrations: IntegrationSummary[] = [];
+    let integrations: IntegrationSummary[];
     try {
       const resp = await api<{ integrations: IntegrationSummary[] }>('/integrations');
       integrations = resp.integrations ?? [];

@@ -1,4 +1,3 @@
-/* eslint-disable no-restricted-syntax */
 /**
  * CSP-Strict Resilience audit (task 41.1, Requirement 49.1).
  *

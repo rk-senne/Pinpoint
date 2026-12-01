@@ -141,7 +141,6 @@ function markRejectionReason(reason: unknown): void {
  * error payload alongside the original value for debugging.
  */
 function logCaught(err: unknown): void {
-  // eslint-disable-next-line no-console
   console.error(LOG_TAG, normaliseError(err), err);
 }
 

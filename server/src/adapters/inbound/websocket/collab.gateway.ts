@@ -18,7 +18,7 @@
 //
 // The gateway is the only file under `adapters/inbound/websocket/`
 // that imports from `socket.io`; that's intentional and matches the
-// hexagonal layering rules enforced in `.eslintrc.cjs`.
+// hexagonal layering rules enforced in `eslint.config.mjs`.
 
 import { runAsOrg } from '../../../infrastructure/tenantContext.js';
 import type { Namespace, Server, Socket } from 'socket.io';

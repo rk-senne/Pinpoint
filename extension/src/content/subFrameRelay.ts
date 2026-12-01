@@ -131,7 +131,7 @@ export function installSubFrameRelay(
   // return a no-op teardown below. The top-frame `<fl-overlay-host>`
   // listener also re-validates `MessageEvent.origin` for
   // defense-in-depth.
-  let sameOrigin = false;
+  let sameOrigin: boolean;
   try {
     sameOrigin = parent.location.origin === ownWindow.location.origin;
   } catch {

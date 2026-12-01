@@ -61,7 +61,7 @@ function isLoopbackHost(hostname: string): boolean {
 
 /** Validate configuration, rejecting widget keys up front. */
 export function assertValidConfig(apiUrl: string, apiKey: string): void {
-  let parsed: URL | null = null;
+  let parsed: URL | null;
   try {
     parsed = apiUrl ? new URL(apiUrl) : null;
   } catch {

@@ -384,7 +384,7 @@ function maybeFlagStalePin(entry: OutboxEntry): void {
   const target = readQueuedDomTarget(entry.payload);
   if (!target) return;
 
-  let resolved: Element | null = null;
+  let resolved: Element | null;
   try {
     resolved = DOMTargetResolver.resolveSelector(target);
   } catch {

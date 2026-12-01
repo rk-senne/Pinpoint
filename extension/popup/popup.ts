@@ -227,7 +227,7 @@ async function initSignedInView(
     els.email.focus();
   });
 
-  let token: string | null = null;
+  let token: string | null;
   try {
     token = await getStoredAuthToken();
   } catch {

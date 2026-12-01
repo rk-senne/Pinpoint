@@ -369,7 +369,6 @@ export class FlMarkupEditor extends HTMLElement {
   }> = [];
 
   // --- Shadow-tree references ---
-  #toolbar!: HTMLElement;
   #toolButtons!: HTMLButtonElement[];
   #colorInput!: HTMLInputElement;
   #strokeWidthInput!: HTMLInputElement;
@@ -384,7 +383,6 @@ export class FlMarkupEditor extends HTMLElement {
     adoptStyles(root);
     root.appendChild(TEMPLATE.content.cloneNode(true));
 
-    this.#toolbar = root.querySelector('.fl-markup-toolbar') as HTMLElement;
     this.#toolButtons = Array.from(
       root.querySelectorAll<HTMLButtonElement>('button.fl-markup-tool-btn'),
     );

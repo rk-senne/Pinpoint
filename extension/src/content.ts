@@ -197,7 +197,7 @@ export async function resolveProjectForUrl(
   // 1. Try the local cache first. A hit means the user has previously
   //    picked a Project for this `origin + pathname` via the picker
   //    (task 30.2), so we trust it and skip the network call entirely.
-  let cached: string | null = null;
+  let cached: string | null;
   try {
     const url = new URL(href);
     cached = await lookupProject({

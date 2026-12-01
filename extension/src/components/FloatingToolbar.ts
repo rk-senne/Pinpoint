@@ -346,7 +346,7 @@ export class FlFloatingToolbar extends HTMLElement {
     const current = root.activeElement as HTMLButtonElement | null;
     const index = current ? buttons.indexOf(current) : -1;
     if (index === -1) return;
-    let next = index;
+    let next: number;
     switch (event.key) {
       case 'ArrowRight':
       case 'ArrowDown':

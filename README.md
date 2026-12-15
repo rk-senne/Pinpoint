@@ -26,6 +26,8 @@ Shadow Root, sharing one constructable stylesheet.
 For details on the post-React migration, see [Migration Notes](#migration-notes)
 below.
 
+**Owner to-do (manual go-live steps):** [TODO.md](./TODO.md)
+
 **More docs:** [Go-live plan](./docs/GO_LIVE_PLAN.md) (cheapest path, owner checklist) ·
 [Deployment](./docs/DEPLOYMENT.md) · [Integrations setup](./docs/INTEGRATIONS_SETUP.md) ·
 [Store submission](./docs/STORE_SUBMISSION.md) · [Security review](./docs/SECURITY_REVIEW.md) ·
